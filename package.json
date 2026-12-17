@@ -1,0 +1,25 @@
+{
+  "name": "starvillage-property-secure",
+  "private": true,
+  "version": "4.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve-demo.mjs",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "test": "node --test tests/*.test.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "dev:nuxt": "nuxt dev --host 0.0.0.0",
+    "build:production": "node scripts/check-production.mjs && nuxt generate"
+  },
+  "dependencies": {
+    "nuxt": "^4.2.0",
+    "vue": "^3.5.22",
+    "vuetify": "^3.10.0",
+    "@mdi/font": "^7.4.47",
+    "firebase": "^12.5.0",
+    "qrcode": "^1.5.4",
+    "html5-qrcode": "^2.3.8"
+  },
+  "devDependencies": {}
+}

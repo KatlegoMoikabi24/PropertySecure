@@ -1,0 +1,10 @@
+{
+  "pid": 14486,
+  "startedAt": 1794660547385,
+  "interactive": true,
+  "command": "dev",
+  "cwd": "/home/katlego/Documents/Dev/Star-Village-Security/StarVillage App",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "url": "http://0.0.0.0:3000"
+}

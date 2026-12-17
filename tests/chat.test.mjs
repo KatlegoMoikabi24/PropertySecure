@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {roomDefinitions,chatSeed,validateChatBody,mayChat} from '../services/chat.js';
+import {permissions} from '../services/domain.js';
+test('the four rooms are separate and carry safe sample conversations',()=>{assert.deepEqual(roomDefinitions.map(r=>r.id),['community','men','ladies','youth']);const seed=chatSeed();for(const room of roomDefinitions){assert(seed[room.id].length>0);for(const m of seed[room.id]){assert(m.uid.startsWith('sample-'));assert(m.body.length<=600);assert(Number.isFinite(Date.parse(m.createdAt)))}}});
+test('chat validates empty and oversize messages without altering plain text',()=>{for(const v of ['', '   ','x'.repeat(601)])assert.throws(()=>validateChatBody(v));assert.equal(validateChatBody('  Howzit 👋  '),'Howzit 👋');assert.equal(validateChatBody('<script>alert(1)</script>'),'<script>alert(1)</script>');assert.equal(validateChatBody('x'.repeat(600)).length,600)});
+test('only approved resident roles expose the chat navigation',()=>{for(const r of ['Resident','Admin']){assert(mayChat(r));assert(permissions[r].includes('chat'))}for(const r of ['Visitor','Security']){assert(!mayChat(r));assert(!permissions[r].includes('chat'))}});

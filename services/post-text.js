@@ -1,0 +1,3 @@
+import {h} from 'vue'
+import {postExcerpt} from './post-copy.js'
+export const ExpandableText={name:'ExpandableText',props:{text:{type:String,default:''}},data(){return {expanded:false,bodyId:'post-'+crypto.randomUUID()}},watch:{text(){this.expanded=false}},computed:{excerpt(){return postExcerpt(this.text)}},render(){return h('div',{class:'post-copy'},[h('p',{id:this.bodyId,class:'post-copy-body'},this.expanded?this.text:this.excerpt.text),...(this.excerpt.short?[h('button',{type:'button',class:'post-expand','aria-expanded':String(this.expanded),'aria-controls':this.bodyId,onClick:()=>{this.expanded=!this.expanded}},this.expanded?'See less':'See more…')]:[])])}};

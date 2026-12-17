@@ -1,0 +1,39 @@
+/* A deliberate public entry point. No demo data is rendered before opt-in. */
+.welcome-page{min-height:100svh;background:#eeedf3;color:#291345;display:grid;place-items:center;padding:32px;font-family:inherit}
+.welcome-frame{width:min(1080px,100%);min-height:720px;display:grid;grid-template-columns:1.05fr 1fr;background:#faf9fc;border:1px solid #fff;border-radius:32px;overflow:hidden;box-shadow:0 24px 70px #25163e18}
+.welcome-photo{position:relative;overflow:hidden;background:#352244;min-width:0}
+.welcome-photo>img{width:100%;height:100%;object-fit:cover;object-position:62% center;position:absolute;inset:0}
+.welcome-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#1e123c70)}
+.welcome-location{position:absolute;bottom:30px;left:30px;color:#fff;z-index:1;letter-spacing:2px;font-size:10px;font-weight:700}
+.welcome-content{display:flex;flex-direction:column;padding:48px 48px 24px}
+.welcome-heading{text-align:center}
+.welcome-eyebrow{font-size:9px;letter-spacing:2px;font-weight:700;color:#7c6c8c}
+.welcome-heading h1{font-family:Georgia,'Times New Roman',serif;font-size:42px;font-weight:400;line-height:1.2;letter-spacing:-1px;margin:16px 0}
+.welcome-heading em{font-style:normal;color:#b41c86}
+.welcome-rule{width:190px;height:1px;background:#d5cddd;margin:20px auto 6px}
+.welcome-logo{width:190px;height:74px;object-fit:cover;mix-blend-mode:multiply}
+.welcome-heading>p{font-size:14px;color:#756681;line-height:1.6;margin:12px 0 32px}
+.welcome-actions>p{font-size:13px;color:#71617f;margin:0 0 10px}
+.welcome-login,.welcome-join{width:100%;border-radius:50px;min-height:49px;font-family:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 24px;transition:box-shadow .2s,background .2s}
+.welcome-login{border:1px solid #4b2876;background:transparent;color:#30134e}
+.welcome-join{background:#2d104f;color:white;border:1px solid #2d104f;box-shadow:0 6px 14px #2d104f20}
+.welcome-login:hover{background:#ece7f2}.welcome-join:hover{background:#48206c;box-shadow:0 8px 18px #2d104f30}
+.welcome-divider{display:flex;align-items:center;gap:10px;color:#a59aaf;font-size:10px;letter-spacing:2px;margin:20px 0 14px}
+.welcome-divider::before,.welcome-divider::after{content:'';height:1px;background:#ddd5e3;flex:1}
+.welcome-demo{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-size:11px;color:#7c6b8a;padding:18px 0;min-height:48px}
+.welcome-demo>span{color:#4b2876;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.welcome-footer{text-align:center;color:#7d6d8a;font-size:12px;margin-top:auto;padding-top:24px}.welcome-footer strong{font-weight:600;color:#4c3065}.welcome-footer>span{display:block;font-size:9px;letter-spacing:.6px;margin-top:7px;color:#94869f}
+.welcome-page button:focus-visible{outline:3px solid #b41c86;outline-offset:4px}
+.demo-exit{font-size:11px;text-decoration:underline;text-underline-offset:3px;margin-left:14px}
+@media(max-width:700px){
+.welcome-page{padding:0;background:#faf9fc;display:block}
+.welcome-frame{display:flex;flex-direction:column;min-height:100svh;border:0;border-radius:0;box-shadow:none;width:100%}
+.welcome-photo{height:29svh;min-height:170px;max-height:280px;flex-shrink:0;border-radius:0 0 38px 38px;box-shadow:0 7px 20px #301a4520}
+.welcome-photo>img{object-position:center 57%}.welcome-location{left:25px;bottom:20px;font-size:8px}
+.welcome-content{padding:26px 28px 18px;flex:1}.welcome-eyebrow{font-size:8px;letter-spacing:1.8px}
+.welcome-heading h1{font-size:32px;margin:10px 0 12px;font-variant:small-caps;letter-spacing:.2px}
+.welcome-rule{margin:14px auto 3px;width:205px}.welcome-logo{width:175px;height:53px}
+.welcome-heading>p{display:none}.welcome-actions{margin-top:30px}.welcome-login,.welcome-join{min-height:46px;font-size:14px}
+.welcome-divider{margin:17px 0 12px}.welcome-demo{font-size:10px;padding:14px 0}.welcome-footer{padding-top:18px;font-size:11px}
+}
+@media(max-height:720px) and (max-width:700px){.welcome-photo{height:25svh;min-height:140px}.welcome-content{padding-top:18px}.welcome-actions{margin-top:18px}.welcome-heading h1{font-size:28px}.welcome-footer{padding-top:8px}.welcome-eyebrow,.welcome-footer>span{display:none}}
